@@ -4,3 +4,6 @@ kstthc-sao-luu-*.json
 decision-monitor-state.json
 decision-monitor.log
 node_modules/
+
+# Local Netlify folder
+.netlify
