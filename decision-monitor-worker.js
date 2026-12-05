@@ -8,7 +8,6 @@ const { loadEnv, makeApi } = require('./cloud-lib');
 const execFileAsync = promisify(execFile);
 const STATE_PATH = path.join(__dirname, 'decision-monitor-state.json');
 const LOG_PATH = path.join(__dirname, 'decision-monitor.log');
-const INTERVAL_MS = 30 * 60 * 1000;
 const KEEP_DOCS = 20;       // chỉ giữ văn bản PDF của 20 quyết định gần nhất trên máy chủ (tiết kiệm dung lượng miễn phí)
 const MAX_NEW_DOCS = 3;     // mỗi chu kỳ tải tối đa 3 quyết định chưa có
 
@@ -67,7 +66,7 @@ async function syncCloud(feed) {
       }, merge);
       log(`Đã đẩy lên máy chủ ${doc.attachments.length} PDF của quyết định ${doc.id}.`);
     } catch (error) {
-      log(`Chưa tải được văn bản của ${item.id}: ${error.message} (sẽ thử lại ở chu kỳ sau)`);
+      log(`Chưa tải được văn bản của ${item.id}: ${error.message} (sẽ thử lại vào lần rà soát sau)`);
     }
   }
   const old = (await api('GET', `decision_docs?select=id&order=fetched_at.desc&offset=${KEEP_DOCS}&limit=200`)).data;
@@ -102,9 +101,9 @@ async function checkOnce() {
     await notifyWindows(newItems);
   } catch (error) {
     log(`Rà soát thất bại: ${error.message}`);
+    process.exitCode = 1;
   }
 }
 
-log('Worker theo dõi quyết định đã khởi động; chu kỳ 30 phút.');
+log('Worker bắt đầu một lượt rà soát theo yêu cầu.');
 checkOnce();
-setInterval(checkOnce, INTERVAL_MS);

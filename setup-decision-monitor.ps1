@@ -8,11 +8,13 @@ if (-not (Test-Path (Join-Path $PSScriptRoot 'cloud.env'))) {
 $taskName = 'KSTTHC Decision Monitor'
 
 $action = New-ScheduledTaskAction -Execute $node -Argument "`"$worker`"" -WorkingDirectory $PSScriptRoot
-$trigger = New-ScheduledTaskTrigger -AtLogOn -User "$env:USERDOMAIN\$env:USERNAME"
 $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Limited
-$settings = New-ScheduledTaskSettingsSet -StartWhenAvailable -ExecutionTimeLimit (New-TimeSpan -Days 3650) -RestartCount 3 -RestartInterval (New-TimeSpan -Minutes 2)
+$settings = New-ScheduledTaskSettingsSet -MultipleInstances IgnoreNew
 
-Register-ScheduledTask -TaskName $taskName -Action $action -Trigger $trigger -Principal $principal -Settings $settings -Description 'Rà soát quyết định công bố TTHC Ninh Bình mỗi 30 phút khi người dùng đăng nhập.' -Force | Out-Null
-Start-ScheduledTask -TaskName $taskName
-Write-Host 'Đã bật theo dõi nền. Worker chạy khi bạn đăng nhập Windows và đẩy dữ liệu lên máy chủ đám mây.'
+if ((Get-ScheduledTask -TaskName $taskName -ErrorAction SilentlyContinue).State -eq 'Running') {
+  Stop-ScheduledTask -TaskName $taskName
+}
+
+Register-ScheduledTask -TaskName $taskName -Action $action -Principal $principal -Settings $settings -Description 'Rà soát quyết định công bố TTHC Ninh Bình theo yêu cầu.' -Force | Out-Null
+Write-Host 'Đã cài tác vụ thủ công. Trong Task Scheduler, chọn KSTTHC Decision Monitor rồi bấm Run.'
 Write-Host "Nhật ký: $(Join-Path $PSScriptRoot 'decision-monitor.log')"

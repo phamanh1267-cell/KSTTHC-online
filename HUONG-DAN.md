@@ -55,19 +55,18 @@ Muốn cập nhật trang, đẩy thay đổi lên nhánh Git Netlify đang theo
 2. Thêm/sửa một TTHC, đính kèm 1 PDF; góc trái dưới hiện **“✓ Đã lưu lên máy chủ”**.
 3. Đóng trình duyệt, mở lại bằng máy/trình duyệt khác → dữ liệu vẫn còn.
 
-## Bước 8. Bật máy theo dõi dự phòng quyết định (tại Việt Nam)
-1. Đặt `server.js`, `decision-monitor-worker.js`, `cloud-lib.js`, `cloud.env`, 2 file `.ps1` chung một thư mục trên máy Windows.
-2. Thử: `node decision-monitor-worker.js` → thấy dòng “Đã tạo mốc theo dõi…” và không có cảnh báo thiếu cấu hình. Nhấn Ctrl+C.
-3. Cài chạy nền: `powershell -ExecutionPolicy Bypass -File .\setup-decision-monitor.ps1`.
-4. Gỡ: `stop-decision-monitor.ps1`.
-Worker đẩy danh sách quyết định + PDF lên Supabase mỗi 30 phút (giữ 20 quyết định gần nhất). Nút **Rà soát ngay** truy vấn nguồn Netlify tức thời; nếu nguồn không truy cập được, trang dùng bản gần nhất trên Supabase. Worker cần chạy để giữ đường dự phòng này cập nhật.
+## Bước 8. Rà soát theo yêu cầu trên web hoặc Windows
+- Trên web, bấm **Rà soát ngay** để Netlify truy vấn cổng tỉnh. Nếu Netlify không truy cập được nguồn, trang hiển thị bản gần nhất mà worker đã đồng bộ lên Supabase.
+- Để làm mới dữ liệu dự phòng, chạy `node decision-monitor-worker.js` trên máy tại Việt Nam. Worker chạy một lượt rồi thoát.
+- Để bấm **Run** trong Windows Task Scheduler, đặt các tệp worker, `server.js`, `cloud-lib.js`, `cloud.env` và script PowerShell cùng thư mục rồi chạy lại `setup-decision-monitor.ps1`. Script thay tác vụ cũ bằng tác vụ không có lịch tự chạy. Chọn **KSTTHC Decision Monitor → Run** khi cần. Dùng `stop-decision-monitor.ps1` nếu muốn gỡ tác vụ Windows.
+- Nút trên website gọi Netlify. Sau khi worker đồng bộ, có thể bấm lại **Rà soát ngay** để tải dữ liệu mới.
 
 Sau khi cập nhật phiên bản, chạy lại toàn bộ `schema.sql` trong Supabase SQL Editor để tạo RPC `kstthc_decision_feed` dùng cho đường dự phòng. Script an toàn khi chạy lại.
 
 ## Bước 9. Sao lưu và phòng sự cố
 - Admin bấm **Sao lưu dữ liệu** trong ứng dụng, hoặc chạy `node backup.js` (đầy đủ hơn) mỗi tuần. File chứa mã băm mật khẩu: cất kín.
 - Khôi phục: `node migrate.js ten-file-sao-luu.json`.
-- Gói Free của Supabase có thể **tạm dừng dự án khi nhiều ngày không hoạt động**; worker gọi lên mỗi 30 phút nên thường tránh được. Nếu bị dừng: vào Dashboard → *Restore project*.
+- Gói Free của Supabase có thể **tạm dừng dự án khi nhiều ngày không hoạt động**; nếu dự án bị dừng: vào Dashboard → *Restore project*.
 
 ## Thay đổi so với bản cũ
 - Đăng nhập và phân quyền do **máy chủ** kiểm tra; mật khẩu băm bcrypt; trình duyệt không còn tải về mật khẩu của người khác. Thành viên chỉ thấy tài khoản của mình, không thấy nhật ký.
