@@ -43,12 +43,12 @@ const CLOUD = {
 ```
 
 ## Bước 6. Đưa trang lên Netlify
-Phiên bản hiện tại có **Netlify Functions** để lấy danh sách quyết định và PDF mới nhất. Vì vậy cần kết nối kho Git của dự án với Netlify và triển khai từ kho mã; thao tác kéo thả riêng `index.html` không đưa các Functions lên mạng.
+Phiên bản hiện tại dùng **Netlify Functions** cho Trợ lý AI. Triển khai từ kho Git để Netlify cài các Functions.
 1. Trong Netlify chọn **Add new project → Import an existing project** và kết nối kho Git.
 2. Để Netlify đọc `netlify.toml`: lệnh build là `mkdir -p dist && cp index.html dist/index.html`, thư mục xuất bản là `dist`, thư mục Functions là `netlify/functions`.
 3. Bấm **Deploy**. Cấu hình chỉ xuất bản `index.html`; các file `dulieu.db`, `cloud.env` và script quản trị không được đưa vào website.
 
-Muốn cập nhật trang, đẩy thay đổi lên nhánh Git Netlify đang theo dõi để tự triển khai lại. Nếu tài khoản Netlify cho phép chọn vùng Functions, chọn Singapore để gần nguồn Việt Nam hơn; nếu cổng tỉnh chặn Netlify, hệ thống tự dùng dữ liệu gần nhất worker đã đồng bộ trên Supabase.
+Muốn cập nhật trang, đẩy thay đổi lên nhánh Git Netlify đang theo dõi để tự triển khai lại. Worker tại Việt Nam lấy danh sách quyết định và PDF, rồi đồng bộ vào Supabase.
 
 ## Bước 7. Kiểm tra
 1. Mở địa chỉ vừa nhận → đăng nhập Admin → đổi mật khẩu.
@@ -56,10 +56,10 @@ Muốn cập nhật trang, đẩy thay đổi lên nhánh Git Netlify đang theo
 3. Đóng trình duyệt, mở lại bằng máy/trình duyệt khác → dữ liệu vẫn còn.
 
 ## Bước 8. Rà soát theo yêu cầu trên web hoặc Windows
-- Trên web, bấm **Rà soát ngay** để Netlify truy vấn cổng tỉnh. Nếu Netlify không truy cập được nguồn, trang hiển thị bản gần nhất mà worker đã đồng bộ lên Supabase.
+- Chạy worker trên máy tại Việt Nam, rồi trên web bấm **Rà soát ngay** để đọc danh sách từ Supabase. Giao diện hiển thị thời điểm worker đồng bộ gần nhất.
 - Để làm mới dữ liệu dự phòng, chạy `node decision-monitor-worker.js` trên máy tại Việt Nam. Worker chạy một lượt rồi thoát.
 - Để bấm **Run** trong Windows Task Scheduler, đặt các tệp worker, `server.js`, `cloud-lib.js`, `cloud.env` và script PowerShell cùng thư mục rồi chạy lại `setup-decision-monitor.ps1`. Script thay tác vụ cũ bằng tác vụ không có lịch tự chạy. Chọn **KSTTHC Decision Monitor → Run** khi cần. Dùng `stop-decision-monitor.ps1` nếu muốn gỡ tác vụ Windows.
-- Nút trên website gọi Netlify. Sau khi worker đồng bộ, có thể bấm lại **Rà soát ngay** để tải dữ liệu mới.
+- Chức năng phân tích PDF đọc tệp mà worker đã lưu lên Supabase. Nếu thiếu tệp, mở quyết định gốc và tải PDF vào Trợ lý AI.
 
 Sau khi cập nhật phiên bản, chạy lại toàn bộ `schema.sql` trong Supabase SQL Editor để tạo RPC `kstthc_decision_feed` dùng cho đường dự phòng. Script an toàn khi chạy lại.
 
