@@ -257,7 +257,7 @@
               <div id="aiResult" class="hidden rounded-xl border border-red-100 bg-red-50/70 p-5"><h4 class="mb-2 font-bold text-[#78171d]"><i class="fa-solid fa-clipboard-check mr-2"></i>Kết quả rà soát</h4><div id="aiResultText" class="whitespace-pre-wrap leading-relaxed"></div><div id="aiFindings" class="mt-4"></div><div id="aiActions" class="mt-4 flex flex-wrap gap-2"></div></div>
             </div>
             <div class="space-y-5"><div id="aiConfigCard" class="card space-y-3 p-5"><div class="flex items-center justify-between gap-2"><h3 class="text-lg font-bold"><i class="fa-solid fa-key mr-2 text-[#78171d]"></i>Cấu hình AI</h3><span id="aiConfigState" class="badge badge-slate">Chưa lưu</span></div><p class="text-sm text-slate-500">Chọn nhà cung cấp AI và nhập khóa API của bạn. Khóa được lưu trong localStorage trên trình duyệt này.</p><div class="text-sm font-bold">Chọn nhà cung cấp AI<div class="mt-1 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Nhà cung cấp AI"><button type="button" class="ai-prov-btn" data-prov="gemini" role="radio"><i class="fa-brands fa-google mr-1"></i>Google Gemini</button><button type="button" class="ai-prov-btn" data-prov="openai" role="radio"><i class="fa-solid fa-comments mr-1"></i>ChatGPT (OpenAI)</button></div><select id="aiProviderInput" class="hidden" aria-hidden="true" tabindex="-1"><option value="gemini">Google Gemini</option><option value="openai">OpenAI ChatGPT</option></select><p class="mt-1 text-xs font-normal text-slate-500">Đã lưu khóa của cả hai thì bấm nút để đổi nhanh nhà cung cấp đang dùng.</p></div><label class="block text-sm font-bold">API Key<span class="relative mt-1 block"><input id="apiKeyInput" class="field pr-12 font-normal" type="password" placeholder="AIza…" autocomplete="off"><button type="button" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-500" data-toggle-password="apiKeyInput" aria-label="Hiện hoặc ẩn khóa"><i class="fa-regular fa-eye"></i></button></span></label><div id="geminiModelRow"><label class="block text-sm font-bold">Mô hình<select id="modelInput" class="field mt-1 font-normal"><optgroup label="Gemini 3 · đề xuất"><option value="gemini-3.8-flash">Gemini 3.8 Flash · ổn định, khuyến nghị</option><option value="gemini-3.7-flash">Gemini 3.7 Flash · ổn định</option><option value="gemini-3.6-flash">Gemini 3.6 Flash · ổn định</option><option value="gemini-3.5-flash-lite">Gemini 3.5 Flash-Lite · tiết kiệm</option><option value="gemini-3.1-pro-preview">Gemini 3.1 Pro · Preview</option></optgroup><optgroup label="Gemini 2.5 · thế hệ trước"><option value="gemini-2.5-flash">Gemini 2.5 Flash</option><option value="gemini-2.5-flash-lite">Gemini 2.5 Flash-Lite</option><option value="gemini-2.5-pro">Gemini 2.5 Pro</option></optgroup></select></label><p class="mt-1 text-xs text-slate-500">Model khả dụng tùy quyền truy cập và hạn mức của API Key. Ưu tiên Gemini 3.8 Flash cho tính năng rà soát tài liệu.</p></div><div id="openaiModelRow" class="hidden"><label class="block text-sm font-bold">Mô hình ChatGPT<input id="openaiModelInput" class="field mt-1 font-normal" list="openaiModelList" placeholder="Ví dụ: gpt-5-mini" autocomplete="off"></label><datalist id="openaiModelList"><option value="gpt-5"></option><option value="gpt-5-mini"></option><option value="gpt-4.1"></option><option value="gpt-4.1-mini"></option><option value="gpt-4o"></option></datalist><p class="mt-1 text-xs text-slate-500">Chọn từ gợi ý hoặc gõ đúng tên mô hình tài khoản OpenAI của bạn được dùng. Mô hình cần hỗ trợ đọc PDF/ảnh và đầu ra JSON.</p></div><p class="rounded-md bg-red-50 p-3 text-xs leading-relaxed text-red-950">Yêu cầu AI được xếp hàng và giãn cách; lỗi giới hạn tạm thời sẽ tự thử lại. Nếu hạn mức trong ngày đã hết, ứng dụng sẽ tạm dừng hoặc báo lỗi. Không thể vượt hạn mức do nhà cung cấp đặt.</p><div class="flex gap-2"><button id="saveKeyBtn" type="button" class="btn-primary flex-1 rounded-lg py-2 font-bold"><i class="fa-solid fa-floppy-disk mr-1"></i>Lưu cấu hình</button><button id="editKeyBtn" type="button" class="btn-soft hidden rounded-lg px-4 py-2 font-bold"><i class="fa-solid fa-pen mr-1"></i>Sửa cấu hình</button></div><a class="block text-center text-sm text-[#78171d] underline" href="https://aistudio.google.com/app/apikey" target="_blank" rel="noopener">Tạo API Key Gemini (Google AI Studio) <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a><a class="block text-center text-sm text-[#78171d] underline" href="https://platform.openai.com/api-keys" target="_blank" rel="noopener">Tạo API Key OpenAI (ChatGPT) <i class="fa-solid fa-arrow-up-right-from-square ml-1"></i></a></div>
-              <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950"><b><i class="fa-solid fa-triangle-exclamation mr-1"></i>Lưu ý bảo mật</b><p class="mt-1">Đây là ứng dụng HTML chạy trên trình duyệt. API Key và dữ liệu localStorage không được bảo vệ như hệ thống máy chủ; không dùng chung khóa bí mật trên máy công cộng. Nên triển khai proxy phía máy chủ trước khi sử dụng chính thức.</p></div></div>
+              <div class="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-relaxed text-amber-950"><b><i class="fa-solid fa-triangle-exclamation mr-1"></i>Lưu ý bảo mật</b><p class="mt-1">API Key cá nhân được mã hóa tại máy chủ. Không nhập khóa của người khác. Khóa cũ trên trình duyệt không được chuyển tự động.</p></div></div>
           </div>
         </section>
 
@@ -459,7 +459,7 @@
         rerenderCurrent(); setSyncStatus();
       } catch (err) { if (err.code === 'session_expired') { endLocalSession(); toast(err.message, 'error'); } }
     }
-    function endLocalSession() {
+    function endLocalSession() {resetPersonalAi();
       stopDecisionMonitor(); clearTimeout(cloud.retryTimer);
       sessionStorage.removeItem(SESSION_KEY);
       cloud.token = null; cloud.queue = []; cloud.busy = false; cloud.failures = 0; cloud.pendingAids.clear();
@@ -551,7 +551,7 @@
     $('#registerForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,f=new FormData(form);try{const r=await rpc('kstthc_register',{p_username:String(f.get('username')).trim(),p_full_name:String(f.get('fullName')).trim(),p_password:String(f.get('password'))});if(!r.ok){toast(CLOUD_ERRORS[r.error]||'Không đăng ký được.','error');return;}form.reset();toast('Đăng ký thành công. Vui lòng liên hệ Admin để kích hoạt.');setAuthTab('login');}catch(err){toast(err.message,'error');}});
     $('#forgotForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,username=$('#forgotName').value.trim();if(!username)return;try{await rpc('kstthc_forgot',{p_username:username});form.reset();toast('Nếu tài khoản tồn tại, yêu cầu đã được gửi đến Admin.');}catch(err){toast(err.message,'error');}});
     $$('[data-toggle-password]').forEach(btn=>btn.addEventListener('click',()=>{const input=$('#'+btn.dataset.togglePassword);if(!input)return;input.type=input.type==='password'?'text':'password';btn.innerHTML=input.type==='password'?'<i class="fa-regular fa-eye"></i>':'<i class="fa-regular fa-eye-slash"></i>';}));
-    function startSession(user){currentUser=user;sessionStorage.setItem(SESSION_KEY,JSON.stringify({userId:user.id,token:cloud.token}));renderApp();if(user.forceChange){$('#passwordReason').textContent='Tài khoản của bạn cần đổi mật khẩu trước khi tiếp tục.';$('#passwordModal').classList.remove('hidden');$('#passwordModal').classList.add('flex');}}
+    function startSession(user){currentUser=user;loadPersonalAi();sessionStorage.setItem(SESSION_KEY,JSON.stringify({userId:user.id,token:cloud.token}));renderApp();if(user.forceChange){$('#passwordReason').textContent='Tài khoản của bạn cần đổi mật khẩu trước khi tiếp tục.';$('#passwordModal').classList.remove('hidden');$('#passwordModal').classList.add('flex');}}
     $('#logoutBtn').addEventListener('click',async()=>{showLoading('Đang lưu và đăng xuất…');try{await flushCloud(8000);}catch{}hideLoading();if(cloud.queue.length&&!confirm('Còn thay đổi chưa lưu được lên máy chủ. Đăng xuất sẽ làm mất các thay đổi đó. Vẫn đăng xuất?'))return;const token=cloud.token;endLocalSession();if(token)rpc('kstthc_logout',{p_token:token}).catch(()=>{});});
     $('#passwordForm').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,f=new FormData(form),user=db.users.find(u=>u.id===currentUser.id);if(f.get('next')!==f.get('confirm')){toast('Mật khẩu xác nhận không khớp.','error');return;}if(String(f.get('next')).length<8){toast('Mật khẩu mới cần ít nhất 8 ký tự.','error');return;}try{const r=await rpc('kstthc_change_password',{p_token:cloud.token,p_current:String(f.get('current')),p_new:String(f.get('next'))});if(!r.ok){toast(r.error==='wrong_current'?CLOUD_ERRORS.wrong_current:'Mật khẩu mới không hợp lệ: cần ít nhất 8 ký tự, khác mật khẩu cũ và khác mật khẩu mặc định.','error');return;}}catch(err){toast(err.message,'error');return;}if(user)user.forceChange=false;currentUser=user||currentUser;lastTrackedSnapshot=trackedSnapshot();form.reset();closeModal('passwordModal');toast('Đổi mật khẩu thành công.');});
 
@@ -887,89 +887,24 @@
     // ======================== TRỢ LÝ AI GEMINI ========================
     // ---- Cấu hình AI: Google Gemini hoặc OpenAI (ChatGPT) ----
     const AI_PROVIDER_KEY='kstthc_ai_provider';
-    const AI_CFG={gemini:{keyStore:'kstthc_gemini_key',modelStore:'kstthc_gemini_model',defModel:'gemini-3.8-flash',label:'Google Gemini'},openai:{keyStore:'kstthc_openai_key',modelStore:'kstthc_openai_model',defModel:'gpt-5-mini',label:'OpenAI ChatGPT'}};
-    function aiProvider(){const p=localStorage.getItem(AI_PROVIDER_KEY);return AI_CFG[p]?p:'gemini';}
-    function getAiConfig(){const provider=aiProvider(),c=AI_CFG[provider];return{provider,label:c.label,key:(localStorage.getItem(c.keyStore)||'').trim(),model:localStorage.getItem(c.modelStore)||c.defModel};}
+    const AI_CFG={gemini:{defModel:'gemini-2.5-flash',label:'Google Gemini'},openai:{defModel:'gpt-5-mini',label:'OpenAI ChatGPT'}};
+    let aiOwner='',aiSelected='gemini',aiStates={},aiEpoch=0;
+    function resetPersonalAi(){aiEpoch++;aiOwner='';aiStates={};aiSelected='gemini';$('#apiKeyInput').value='';}
+    function aiProvider(){return aiSelected;}
+    function getAiConfig(){const provider=aiProvider(),s=aiOwner===currentUser?.id?aiStates[provider]:null;return{provider,label:AI_CFG[provider].label,key:s?.configured?'configured':'',model:s?.model||AI_CFG[provider].defModel};}
+    async function personalAi(action,provider,extra={}){const token=cloud.token;if(!token)throw Error('Cần đăng nhập');const response=await fetch('/.netlify/functions/ai-personal',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+token},body:JSON.stringify({action,provider,...extra})});const data=await response.json();if(!response.ok)throw Error(data.error||'Lỗi AI');if(token!==cloud.token)throw Error('Phiên đăng nhập đã thay đổi');return data;}
     function aiModelField(provider){return provider==='openai'?$('#openaiModelInput'):$('#modelInput');}
-    function fillAiForm(provider){const c=AI_CFG[provider];$$('.ai-prov-btn').forEach(b=>{const on=b.dataset.prov===provider;b.classList.toggle('active',on);b.setAttribute('aria-checked',String(on));});$('#aiProviderInput').value=provider;$('#apiKeyInput').value=localStorage.getItem(c.keyStore)||'';aiModelField(provider).value=localStorage.getItem(c.modelStore)||c.defModel;$('#geminiModelRow').classList.toggle('hidden',provider!=='gemini');$('#openaiModelRow').classList.toggle('hidden',provider!=='openai');$('#apiKeyInput').placeholder=provider==='openai'?'sk-…':'AIza…';}
-    // Khi đã lưu: các ô bị khóa, nút Lưu mờ đi và hiện nút Sửa cấu hình bên cạnh.
-    function setAiLocked(locked){
-      ['aiProviderInput','apiKeyInput','modelInput','openaiModelInput'].forEach(id=>{const el=$('#'+id);if(el)el.disabled=locked;});
-      const save=$('#saveKeyBtn');save.disabled=locked;save.classList.toggle('btn-dim',locked);
-      save.innerHTML=locked?'<i class="fa-solid fa-circle-check mr-1"></i>Đã lưu cấu hình':'<i class="fa-solid fa-floppy-disk mr-1"></i>Lưu cấu hình';
-      $('#editKeyBtn').classList.toggle('hidden',!locked);
-      const st=$('#aiConfigState');
-      if(locked){st.className='badge badge-green';st.textContent='Đã lưu · '+AI_CFG[$('#aiProviderInput').value].label;}
-      else if(getAiConfig().key){st.className='badge badge-amber';st.textContent='Đang chỉnh sửa';}
-      else{st.className='badge badge-slate';st.textContent='Chưa lưu';}
-    }
-    $('#aiProviderInput').addEventListener('change',e=>fillAiForm(e.target.value));
-    // Bấm nút nhà cung cấp: khi đang ở trạng thái đã lưu, đổi nhanh nếu nhà cung cấp kia đã có khóa; nếu chưa có thì mở khóa để nhập.
-    $$('.ai-prov-btn').forEach(b=>b.addEventListener('click',()=>{
-      const prov=b.dataset.prov,c=AI_CFG[prov],locked=$('#saveKeyBtn').disabled;
-      $('#aiProviderInput').value=prov;fillAiForm(prov);
-      if(locked){
-        if((localStorage.getItem(c.keyStore)||'').trim()){localStorage.setItem(AI_PROVIDER_KEY,prov);setAiLocked(true);toast(`Đang dùng ${c.label}.`);}
-        else{setAiLocked(false);toast(`Chưa có khóa ${c.label}. Nhập API Key rồi bấm Lưu cấu hình.`,'error');$('#apiKeyInput').focus();}
-      }
-    }));
-    $('#saveKeyBtn').addEventListener('click',()=>{
-      const provider=$('#aiProviderInput').value,c=AI_CFG[provider],key=$('#apiKeyInput').value.trim(),model=aiModelField(provider).value.trim()||c.defModel;
-      if(!key){toast('Vui lòng nhập API Key trước khi lưu.','error');$('#apiKeyInput').focus();return;}
-      localStorage.setItem(AI_PROVIDER_KEY,provider);localStorage.setItem(c.keyStore,key);localStorage.setItem(c.modelStore,model);
-      aiModelField(provider).value=model;setAiLocked(true);toast(`Đã lưu cấu hình ${c.label}.`);
-    });
+    function fillAiForm(provider){aiSelected=provider;const c=AI_CFG[provider];$$('.ai-prov-btn').forEach(b=>{const on=b.dataset.prov===provider;b.classList.toggle('active',on);b.setAttribute('aria-checked',String(on));});$('#aiProviderInput').value=provider;$('#apiKeyInput').value='';aiModelField(provider).value=getAiConfig().model;$('#geminiModelRow').classList.toggle('hidden',provider!=='gemini');$('#openaiModelRow').classList.toggle('hidden',provider!=='openai');$('#apiKeyInput').placeholder=getAiConfig().key?'Đã lưu khóa cá nhân':provider==='openai'?'sk-…':'AIza…';}
+    function setAiLocked(locked){$('#apiKeyInput').disabled=locked;aiModelField(aiSelected).disabled=locked;$('#saveKeyBtn').disabled=locked;$('#editKeyBtn').classList.toggle('hidden',!locked);$('#aiConfigState').textContent=locked?'Đã lưu khóa cá nhân':'Chưa lưu / đang chỉnh sửa';}
+    async function loadPersonalAi(){resetPersonalAi();if(!currentUser||!hasPerm('useAi'))return;const epoch=aiEpoch;aiOwner=currentUser.id;try{const values=await Promise.all(Object.keys(AI_CFG).map(p=>personalAi('status',p)));if(epoch!==aiEpoch)return;aiStates={gemini:values[0],openai:values[1]};aiSelected=values[0].configured?'gemini':values[1].configured?'openai':'gemini';fillAiForm(aiSelected);setAiLocked(Boolean(getAiConfig().key));}catch(e){if(epoch===aiEpoch){fillAiForm(aiSelected);setAiLocked(false);toast(e.message,'error');}}}
+    function choosePersonalAi(p){if(!AI_CFG[p])return;fillAiForm(p);setAiLocked(Boolean(getAiConfig().key));}
+    $('#aiProviderInput').addEventListener('change',e=>choosePersonalAi(e.target.value));
+    $$('.ai-prov-btn').forEach(b=>b.addEventListener('click',()=>choosePersonalAi(b.dataset.prov)));
+    $('#saveKeyBtn').addEventListener('click',async()=>{const p=aiSelected,key=$('#apiKeyInput').value.trim(),model=aiModelField(p).value.trim()||AI_CFG[p].defModel,epoch=aiEpoch;if(!key)return toast('Nhập API Key cá nhân','error');try{const result=await personalAi('save',p,{key,model});if(epoch!==aiEpoch)return;aiStates[p]=result;if(p===aiSelected){fillAiForm(p);setAiLocked(true);}toast('Đã lưu cấu hình cá nhân');}catch(e){toast(e.message,'error');}});
     $('#editKeyBtn').addEventListener('click',()=>{setAiLocked(false);$('#apiKeyInput').focus();});
-    (function(){const cfg=getAiConfig();fillAiForm(cfg.provider);setAiLocked(Boolean(cfg.key));})();
-    let geminiRequestQueue=Promise.resolve();
-    function pacificOffsetMs(date){const parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(date).map(part=>[part.type,part.value]));return Date.UTC(+parts.year,+parts.month-1,+parts.day,+parts.hour,+parts.minute,+parts.second)-date.getTime();}
-    function nextGeminiDailyReset(){const now=new Date(),parts=Object.fromEntries(new Intl.DateTimeFormat('en-US',{timeZone:'America/Los_Angeles',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now).map(part=>[part.type,part.value])),tomorrow=new Date(Date.UTC(+parts.year,+parts.month-1,+parts.day+1)),targetLocal=Date.UTC(tomorrow.getUTCFullYear(),tomorrow.getUTCMonth(),tomorrow.getUTCDate(),0,10);let target=targetLocal-pacificOffsetMs(now);target=targetLocal-pacificOffsetMs(new Date(target));return target;}
-    function delay(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
-    function retryAfterMs(response){const value=response.headers.get('retry-after');if(!value)return 0;const seconds=Number(value);return Number.isFinite(seconds)?seconds*1000:Math.max(0,Date.parse(value)-Date.now());}
-    function requestGemini(model,key,payload){const task=geminiRequestQueue.then(async()=>{const cooldown=Number(localStorage.getItem('kstthc_gemini_cooldown_until')||0);if(cooldown>Date.now())throw new Error(`Gemini đang tạm nghỉ đến ${new Date(cooldown).toLocaleString('vi-VN')} do hạn mức miễn phí.`);const lastRequest=Number(localStorage.getItem('kstthc_gemini_last_request')||0),spacing=Math.max(0,15_000-(Date.now()-lastRequest));if(spacing)await delay(spacing);for(let attempt=0;attempt<4;attempt++){localStorage.setItem('kstthc_gemini_last_request',String(Date.now()));let response,data;try{response=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',headers:{'Content-Type':'application/json','x-goog-api-key':key},body:JSON.stringify(payload)});data=await response.json();}catch(error){if(attempt===3)throw new Error(`Lỗi mạng khi gọi Gemini: ${error.message}`);await delay([1500,3500,7500][attempt]+Math.random()*900);continue;}if(response.ok){localStorage.removeItem('kstthc_gemini_cooldown_until');return data;}const message=data.error?.message||`HTTP ${response.status}`,apiError=JSON.stringify(data.error||{}),daily=/quota_exceeded|daily quota|per day|requests per day|per-day|requestsperday|perday/i.test(apiError);if(response.status===429&&daily){const reset=nextGeminiDailyReset();localStorage.setItem('kstthc_gemini_cooldown_until',String(reset));throw new Error(`Gemini đã hết hạn mức ngày của gói miễn phí. Ứng dụng sẽ thử lại sau ${new Date(reset).toLocaleString('vi-VN')}.`);}const retryable=[408,429,500,502,503,504].includes(response.status);if(!retryable||attempt===3){if(response.status===429)localStorage.setItem('kstthc_gemini_cooldown_until',String(Date.now()+60_000));throw new Error(`Gemini trả lỗi ${response.status}: ${message}`);}const backoff=Math.max(retryAfterMs(response),[1500,3500,7500][attempt])+Math.random()*900;await delay(Math.max(retryAfterMs(response),Math.min(backoff,30_000)));}throw new Error('Gemini tạm thời chưa phản hồi sau nhiều lần thử.');});geminiRequestQueue=task.catch(()=>{});return task;}
-    function extractGeminiJson(value){let text=String(value||'').trim().replace(/^```(?:json)?\s*/i,'').replace(/\s*```$/,'').trim();const start=text.indexOf('{');if(start>0)text=text.slice(start);let depth=0,inString=false,escaped=false,end=-1;for(let i=0;i<text.length;i++){const char=text[i];if(inString){if(escaped)escaped=false;else if(char==='\\')escaped=true;else if(char==='"')inString=false;continue;}if(char==='"'){inString=true;continue;}if(char==='{')depth++;else if(char==='}'&&--depth===0){end=i+1;break;}}if(end>0)text=text.slice(0,end);return JSON.parse(text);}
-    function geminiFetch(model,key,options){if(aiProvider()==='openai')return openaiFetch(model,key,options);let payload;try{payload=JSON.parse(options.body);}catch{throw new Error('Nội dung gửi Gemini không hợp lệ.');}payload.generationConfig={...payload.generationConfig,responseMimeType:'application/json'};return requestGemini(model,key,payload).then(data=>{for(const candidate of data.candidates||[]){const parts=candidate.content?.parts||[],text=parts.map(part=>part.text||'').join('\n').trim();if(!text)continue;try{const parsed=extractGeminiJson(text);candidate.content.parts=[{text:JSON.stringify(parsed)}];}catch{if(candidate.finishReason==='MAX_TOKENS')throw new Error('Phản hồi AI quá dài và bị cắt giữa chừng. Hãy chọn ít quyết định hơn hoặc thử lại.');}}return{ok:true,status:200,json:async()=>data};});}
-    // ---- OpenAI (ChatGPT): nhận payload dạng Gemini, trả về dạng Gemini để dùng chung mọi chức năng AI ----
-    let openaiRequestQueue=Promise.resolve();
-    function toOpenAiMessages(payload){
-      const content=[];let pdfIndex=0;
-      for(const part of (payload.contents?.[0]?.parts||[])){
-        if(part.text!==undefined)content.push({type:'text',text:part.text});
-        else if(part.inlineData){
-          const {mimeType,data}=part.inlineData;
-          if(/^image\//i.test(mimeType))content.push({type:'image_url',image_url:{url:`data:${mimeType};base64,${data}`}});
-          else content.push({type:'file',file:{filename:`tai-lieu-${++pdfIndex}.pdf`,file_data:`data:${mimeType||'application/pdf'};base64,${data}`}});
-        }
-      }
-      return [{role:'user',content}];
-    }
-    function openaiFetch(model,key,options){
-      let payload;try{payload=JSON.parse(options.body);}catch{throw new Error('Nội dung gửi AI không hợp lệ.');}
-      const task=openaiRequestQueue.then(async()=>{
-        const body={model,messages:toOpenAiMessages(payload),response_format:{type:'json_object'},max_completion_tokens:Math.max(12000,payload.generationConfig?.maxOutputTokens||0)};
-        for(let attempt=0;attempt<4;attempt++){
-          let response,data;
-          try{response=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+key},body:JSON.stringify(body)});data=await response.json();}
-          catch(error){if(attempt===3)throw new Error(`Lỗi mạng khi gọi OpenAI: ${error.message}`);await delay([1500,3500,7500][attempt]+Math.random()*900);continue;}
-          if(response.ok){
-            const choice=data.choices?.[0],text=String(choice?.message?.content||'').trim();
-            if(choice?.finish_reason==='length')throw new Error('Phản hồi AI quá dài và bị cắt giữa chừng. Hãy chọn ít quyết định hơn hoặc thử lại.');
-            if(!text)throw new Error(choice?.message?.refusal||'OpenAI không trả về nội dung.');
-            let parsed;try{parsed=extractGeminiJson(text);}catch{throw new Error('OpenAI trả về nội dung không đúng định dạng JSON. Hãy thử lại.');}
-            const converted={candidates:[{content:{parts:[{text:JSON.stringify(parsed)}]},finishReason:'STOP'}]};
-            return{ok:true,status:200,json:async()=>converted};
-          }
-          const message=data?.error?.message||`HTTP ${response.status}`;
-          if(response.status===429&&/insufficient_quota/i.test(JSON.stringify(data?.error||{})))throw new Error('Tài khoản OpenAI đã hết hạn mức hoặc chưa nạp tiền (insufficient_quota). Kiểm tra mục Billing tại platform.openai.com.');
-          const retryable=[408,429,500,502,503,504].includes(response.status);
-          if(!retryable||attempt===3)throw new Error(`OpenAI trả lỗi ${response.status}: ${message}`);
-          await delay(Math.max(retryAfterMs(response),[1500,3500,7500][attempt])+Math.random()*900);
-        }
-        throw new Error('OpenAI tạm thời chưa phản hồi sau nhiều lần thử.');
-      });
-      openaiRequestQueue=task.catch(()=>{});
-      return task;
-    }
+    const deleteAiButton=document.createElement('button');deleteAiButton.type='button';deleteAiButton.className='btn-soft rounded-lg px-3 py-2';deleteAiButton.textContent='Xóa khóa cá nhân';$('#editKeyBtn').after(deleteAiButton);deleteAiButton.addEventListener('click',async()=>{const p=aiSelected,epoch=aiEpoch;if(!confirm('Xóa khóa AI của nhà cung cấp này?'))return;try{await personalAi('delete',p);if(epoch!==aiEpoch)return;delete aiStates[p];if(p===aiSelected){fillAiForm(p);setAiLocked(false);}toast('Đã xóa khóa');}catch(e){toast(e.message,'error');}});
+    function geminiFetch(model,key,options){const provider=aiProvider();return personalAi('generate',provider,{payload:JSON.parse(options.body)}).then(data=>({ok:true,status:200,json:async()=>data}));}
+    for(const k of ['kstthc_gemini_key','kstthc_openai_key'])localStorage.removeItem(k);
     let aiFindings=[];
     $('#aiFiles').addEventListener('change',e=>{$('#aiFileList').innerHTML=[...e.target.files].map(f=>`<div><i class="fa-solid fa-file-lines mr-1 text-[#78171d]"></i>${escapeHtml(f.name)} <span class="text-slate-400">(${(f.size/1048576).toFixed(2)} MB)</span></div>`).join('');});
     $('#clearAiBtn').addEventListener('click',()=>{$('#aiInput').value='';$('#aiFiles').value='';$('#aiFileList').innerHTML='';$('#aiResult').classList.add('hidden');aiFindings=[];});
